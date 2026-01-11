@@ -20,6 +20,7 @@ import {
   childSelector,
   debounce,
   getId,
+  hashString,
   noop,
   walkTree,
 } from 'markmap-common';
@@ -247,8 +248,8 @@ export class Markmap {
       ];
       state.key =
         [parent?.state?.id, state.id].filter(Boolean).join('.') +
-        // FIXME: find a way to check content hash
-        item.content;
+        ':' +
+        hashString(item.content);
       next();
     });
     container.remove();
